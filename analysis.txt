@@ -1,0 +1,11 @@
+For this project, I wrote a C program that reads the attached binary file and prints a hex dump of its contents. Each line of output begins with the byte offset in hexadecimal, followed by 16 bytes shown in hexadecimal format, and then the ASCII representation of those bytes. If a byte is not printable, the program replaces it with a period. This makes the output easier to read because it shows both the raw byte values and any readable text inside the binary file.
+
+I compiled the program using three optimization levels: -O0, -O1, and -O3, and generated assembly code for each version using the -S option. The output of the program stayed the same for all three optimization levels, but the generated assembly code changed.
+
+At -O0, the assembly code is longer and easier to connect back to the original C source code. The compiler does very little optimization, so variables are stored in memory more often and there are more instructions moving data between memory and registers. This version is useful for debugging because the assembly follows the structure of the C program more directly.
+
+At -O1, the compiler begins applying basic optimizations. The assembly becomes shorter and more efficient compared to -O0. Some unnecessary instructions are removed, and the compiler makes better use of registers. This reduces extra memory access and makes the program more efficient while still keeping the assembly somewhat readable.
+
+At -O3, the compiler uses more aggressive optimization. The assembly is focused more on performance than readability. The compiler may rearrange instructions, reduce repeated work, and optimize loops and register usage. Because of this, the -O3 assembly can be harder to understand, but it is usually the most efficient version.
+
+Overall, the different optimization levels do not change what the program prints, but they do change how the compiler translates the C code into assembly. The -O0 version is best for debugging and understanding the code, -O1 gives moderate optimization, and -O3 produces the most optimized assembly code.
